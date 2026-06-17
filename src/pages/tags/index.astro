@@ -1,0 +1,48 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+const pageTitle = "Tag Index";
+const allPosts = Object.values(import.meta.glob("../posts/*.md", {eager: true}));
+const tags = [...new Set(allPosts.map((post: any) => post.frontmatter.tags).flat())];
+
+---
+
+<BaseLayout pageTitle={pageTitle}>
+    <style>
+  a {
+    color: #00539F;
+    justify-content: center;
+    text-align: center;
+    align-items: center;
+    text-decoration: none;
+  }
+  a:hover{
+    color: #013769;
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+
+  .tag {
+    display: flex;             /* 1. Turns the tag into a flex container */
+    align-items: center;
+    margin: 0.25em;
+    height: 30px;
+    display: flex;
+    border: dotted 1px #a1a1a1;
+    border-radius: .5em;
+    padding: .5em 1em;
+    font-size: 1.15em;
+    background-color: #ecf6f8;
+  }
+  .tag:hover{
+    background-color: #ade9f5;
+    border: dotted 1px #fff;
+
+  }
+</style>
+  <div class="tags">
+    {tags.map((tag) => (
+      <p class="tag"><a href={`/tags/${tag}`}>{tag}</a></p>
+    ))}
+  </div>
+</BaseLayout>
